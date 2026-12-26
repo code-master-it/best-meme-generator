@@ -15,7 +15,7 @@ Allow users to generate custom memes by adding text over an image.
 ## Bonus features
 
 -   [x] User can share the meme on social media (twitter, whatsapp, facebook, etc)
--   [ ] User can drag the text around and place it wherever he wants on the image
+-   [x] User can drag the text around and place it wherever he wants on the image
 
 Sharing uses the device's native share sheet to send the PNG to supported apps.
 It requires a secure context and a browser that supports sharing files; otherwise,

@@ -39,6 +39,9 @@ export const translations = {
     imagePlaceholder: 'Ou cole o link da imagem', yourText: 'Seu texto', topText: 'Texto de cima', bottomText: 'Texto de baixo',
     textSize: 'Tamanho do texto', top: 'Superior', bottom: 'Inferior',
     topSize: 'Tamanho do texto superior', bottomSize: 'Tamanho do texto inferior', download: 'Baixar meme',
+    share: 'Compartilhar meme',
+    shareUnsupported: 'Seu navegador não permite compartilhar imagens diretamente. Baixe o meme e envie-o pela rede social desejada.',
+    shareError: 'Não foi possível compartilhar o meme. Tente novamente ou baixe a imagem para enviá-la.',
   },
   'en-US': {
     description: 'Create custom memes in seconds.',
@@ -63,6 +66,9 @@ export const translations = {
     imagePlaceholder: 'Or paste an image URL', yourText: 'Your text', topText: 'Top text', bottomText: 'Bottom text',
     textSize: 'Text size', top: 'Top', bottom: 'Bottom',
     topSize: 'Top text size', bottomSize: 'Bottom text size', download: 'Download meme',
+    share: 'Share meme',
+    shareUnsupported: 'Your browser cannot share images directly. Download the meme and upload it to your chosen social network.',
+    shareError: 'Could not share the meme. Try again or download the image to send it.',
   },
   'es-ES': {
     description: 'Crea memes personalizados en segundos.',
@@ -87,5 +93,8 @@ export const translations = {
     imagePlaceholder: 'O pega el enlace de la imagen', yourText: 'Tu texto', topText: 'Texto de arriba', bottomText: 'Texto de abajo',
     textSize: 'Tamaño del texto', top: 'Superior', bottom: 'Inferior',
     topSize: 'Tamaño del texto superior', bottomSize: 'Tamaño del texto inferior', download: 'Descargar meme',
+    share: 'Compartir meme',
+    shareUnsupported: 'Tu navegador no permite compartir imágenes directamente. Descarga el meme y súbelo a la red social que prefieras.',
+    shareError: 'No se pudo compartir el meme. Inténtalo de nuevo o descarga la imagen para enviarla.',
   },
 };

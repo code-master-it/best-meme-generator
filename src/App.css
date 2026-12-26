@@ -539,6 +539,41 @@ body {
   transform: scale(0.98);
 }
 
+.share-button {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 10px 0 0;
+  border: 1px solid var(--purple);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--purple-dark);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+}
+
+.share-button:hover {
+  background: var(--lavender);
+}
+
+.share-button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.share-message {
+  margin: 10px 0 0;
+  color: var(--purple-dark);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 .ticker {
   height: 82px;
   display: flex;

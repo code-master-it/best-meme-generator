@@ -14,10 +14,17 @@ Allow users to generate custom memes by adding text over an image.
 
 ## Bonus features
 
--   [ ] User can share the meme on social media (twitter, whatsapp, facebook, etc)
+-   [x] User can share the meme on social media (twitter, whatsapp, facebook, etc)
 -   [ ] User can drag the text around and place it wherever he wants on the image
 
+Sharing uses the device's native share sheet to send the PNG to supported apps.
+It requires a secure context and a browser that supports sharing files; otherwise,
+download the meme and upload it manually to the social network of your choice.
+
 ## Setup
+Use Node.js 20.19.0 and Yarn 1.x. The included `.tool-versions` and `.nvmrc`
+select the project's Node version when using asdf or nvm, respectively.
+
 ```
 yarn install
 ```

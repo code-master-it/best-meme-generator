@@ -1,58 +1,82 @@
-import React, { Component } from 'react'
+import React, { Component } from 'react';
 
 class Meme extends Component {
-  componentDidMount() {
-    const img = this.refs.image
+  canvas = React.createRef();
+  image = null;
+  imageSource = null;
 
-    img.onload = () => {
+  componentDidMount () {
+    this.loadImage(this.props.url);
+  }
+
+  componentDidUpdate (previousProps) {
+    if (previousProps.url !== this.props.url) {
+      this.loadImage(this.props.url);
+    } else {
       this.draw();
     }
   }
 
-  componentDidUpdate() {
-    this.draw();
+  loadImage = (url) => {
+    if (!url || url === this.imageSource) return;
+
+    this.imageSource = url;
+    const img = new window.Image();
+    img.onload = () => {
+      this.image = img;
+      this.draw();
+    };
+    img.onerror = () => {
+      this.image = null;
+    };
+    img.crossOrigin = 'anonymous';
+    img.src = url;
   }
 
   draw = () => {
-    const top = this.props.textTop.toUpperCase();
-    const bottom = this.props.textBottom.toUpperCase();
-    const canvas = this.refs.canvas;
-    const ctx = canvas.getContext("2d");
-    const img = this.refs.image;
-    const textSizeTop = this.props.textSizeTop;
-    const textSizeBottom = this.props.textSizeBottom;
-    const totalPercentage = 100;
+    const canvas = this.canvas.current;
+    const img = this.image;
+    if (!canvas || !img || !img.naturalWidth) return;
 
+    const ctx = canvas.getContext('2d');
     canvas.width = 500;
     canvas.height = 600;
 
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const scale = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+    const width = img.naturalWidth * scale;
+    const height = img.naturalHeight * scale;
+    ctx.drawImage(img, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
 
     ctx.fillStyle = '#fff';
-    ctx.strokeStyle = '#000';
-    ctx.lineWidth = canvas.width*0.004;
+    ctx.strokeStyle = '#4e2ca8';
+    ctx.lineJoin = 'round';
 
-    const _textSizeTop = textSizeTop/totalPercentage*canvas.width;
-    const _textSizeBottom = textSizeBottom/totalPercentage*canvas.width;
+    const drawText = (text, y, sizePercent, baseline) => {
+      const fontSize = Math.max(18, (sizePercent / 100) * canvas.width);
+      ctx.font = `900 ${fontSize}px Impact, Arial Black, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = baseline;
+      ctx.lineWidth = Math.max(4, fontSize * 0.09);
+      const maxWidth = canvas.width - 36;
+      ctx.strokeText(text.toUpperCase(), canvas.width / 2, y, maxWidth);
+      ctx.fillText(text.toUpperCase(), canvas.width / 2, y, maxWidth);
+    };
 
-    ctx.font = _textSizeTop + 'px ' + 'Impact';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'bottom';
-    ctx.fillText(bottom.replace(/((\s*\S+)*)\s*/, '$1'), canvas.width/2, canvas.height - 530 );
-
-    ctx.font = _textSizeBottom + 'px ' + 'Impact';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-
-    ctx.fillText(top.replace(/((\s*\S+)*)\s*/, '$1'), canvas.width/2, canvas.height - 70 );
+    drawText(this.props.textTop, 48, this.props.textSizeTop, 'top');
+    drawText(this.props.textBottom, canvas.height - 38, this.props.textSizeBottom, 'bottom');
   }
-  render() {
-    return(
-      <div>
-        <canvas ref="canvas" />
-        <img ref="image" src={ this.props.url } className="hidden" />
+
+  render () {
+    return (
+      <div className="meme-preview">
+        <div className="preview-topbar">
+          <span>PRÉ-VISUALIZAÇÃO</span>
+          <span className="live-pill"><i></i> PRÉVIA EM TEMPO REAL</span>
+        </div>
+        <canvas ref={this.canvas} className="meme-canvas" />
       </div>
-    )
+    );
   }
 }
 

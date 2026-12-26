@@ -3,8 +3,8 @@
   publish = "build"
 
 [build.environment]
-  NODE_VERSION = "20.19.0"
-  YARN_VERSION = "1.22.22"
+  NODE_VERSION = "24.15.0"
+  COREPACK_ENABLE = "1"
 
 [[redirects]]
   from = "/privacy"

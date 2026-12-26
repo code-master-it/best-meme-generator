@@ -22,8 +22,10 @@ It requires a secure context and a browser that supports sharing files; otherwis
 download the meme and upload it manually to the social network of your choice.
 
 ## Setup
-Use Node.js 20.19.0 and Yarn 1.x. The included `.tool-versions` and `.nvmrc`
-select the project's Node version when using asdf or nvm, respectively.
+Use Node.js 24.15.0 and Yarn 4.19.0. The included `.tool-versions` and `.nvmrc`
+select the project's Node version when using asdf or nvm, respectively. Install
+Corepack if necessary, then run `corepack enable` to activate the Yarn version
+specified in `package.json`.
 
 ```
 yarn install

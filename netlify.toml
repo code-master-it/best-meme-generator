@@ -5,3 +5,13 @@
 [build.environment]
   NODE_VERSION = "20.19.0"
   YARN_VERSION = "1.22.22"
+
+[[redirects]]
+  from = "/privacy"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/index.html"
+  status = 200

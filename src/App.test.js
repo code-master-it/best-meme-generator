@@ -1,9 +1,11 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 import { languages, languageStorageKey, translations } from './translations';
+import { legalContent } from './legalContent';
 
 beforeEach(() => {
+  window.history.replaceState({}, '', '/');
   window.localStorage.clear();
 });
 
@@ -20,7 +22,7 @@ test.each(languages)('switches the entire interface to $code', ({ code, name }) 
 
   const text = translations[code];
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(text.headline);
-  expect(screen.getByRole('link', { name: text.howItWorks })).toBeInTheDocument();
+  expect(screen.getAllByRole('link', { name: text.howItWorks })).toHaveLength(2);
   expect(screen.getByRole('button', { name: text.download })).toBeInTheDocument();
   expect(screen.getByLabelText(text.topText)).toHaveAttribute('placeholder', text.topText);
   expect(screen.getByRole('slider', { name: text.bottomSize })).toBeInTheDocument();
@@ -78,5 +80,27 @@ test('all languages have the same translation keys', () => {
     expect(Object.keys(translations[code]).sort()).toEqual(keys);
     expect(translations[code].steps).toHaveLength(3);
     expect(translations[code].ticker).toHaveLength(4);
+  });
+});
+
+test('footer links to the creator and legal pages', () => {
+  render(<App />);
+  const footer = within(screen.getByRole('contentinfo'));
+  expect(footer.getByRole('link', { name: 'Criador' })).toHaveAttribute('href', '#maker');
+  expect(footer.getByRole('link', { name: 'Política de Privacidade' })).toHaveAttribute('href', '/privacy');
+  expect(footer.getByRole('link', { name: 'Termos de Uso' })).toHaveAttribute('href', '/terms');
+});
+
+test.each(['privacy', 'terms'])('renders %s directly and translates it', (page) => {
+  window.history.replaceState({}, '', `/${page}`);
+  render(<App />);
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(translations['pt-BR'][page]);
+  expect(screen.getByRole('link', { name: translations['pt-BR'][page] })).toHaveAttribute('aria-current', 'page');
+  expect(within(screen.getByRole('contentinfo')).getByRole('link', { name: 'Criador' })).toHaveAttribute('href', '/#maker');
+  languages.forEach(({ code, name }) => {
+    fireEvent.click(screen.getByRole('button', { name }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(translations[code][page]);
+    expect(screen.getByText(legalContent[code][page].intro)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: legalContent[code][page].sections[0].title })).toBeInTheDocument();
   });
 });

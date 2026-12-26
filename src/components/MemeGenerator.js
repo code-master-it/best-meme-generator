@@ -35,6 +35,7 @@ class MemeGenerator extends Component {
     return (
       <div className="meme-maker-shell">
         <Meme
+          text={this.props.text}
           url={this.state.url}
           textTop={this.state.textTop}
           textBottom={this.state.textBottom}
@@ -42,6 +43,7 @@ class MemeGenerator extends Component {
           textSizeBottom={this.state.textSizeBottom}
         />
         <MemeOptions
+          text={this.props.text}
           changeTextTop={this.changeTextTop}
           changeTextBottom={this.changeTextBottom}
           changeImage={this.changeImage}

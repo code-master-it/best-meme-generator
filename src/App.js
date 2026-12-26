@@ -1,24 +1,48 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import './App.css';
 import MemeGenerator from './components/MemeGenerator';
 import { Helmet } from 'react-helmet';
+import { getSavedLanguage, languages, languageStorageKey, translations } from './translations';
 
 function App() {
+  const [language, setLanguage] = useState(getSavedLanguage);
+  const text = translations[language];
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    try {
+      window.localStorage.setItem(languageStorageKey, language);
+    } catch {
+      // Language switching still works when browser storage is unavailable.
+    }
+  }, [language]);
+
   return (
     <div className="App">
       <Helmet>
         <title>Best Meme Generator</title>
-        <meta name="description" content="Crie memes personalizados em segundos." />
+        <meta name="description" content={text.description} />
       </Helmet>
 
-      <nav className="top-nav" aria-label="Navegação principal">
-        <a className="brand" href="#top" aria-label="Best Meme Generator — início">
+      <nav className="top-nav" aria-label={text.navigation}>
+        <a className="brand" href="#top" aria-label={`Best Meme Generator — ${text.home}`}>
           <span className="brand-mark">BMG</span>
           <span>BEST MEME GENERATOR</span>
         </a>
-        <div className="nav-links">
-          <a href="#maker">Criador</a>
-          <a href="#how-it-works">Como funciona</a>
+        <div className="nav-actions">
+          <div className="nav-links">
+            <a href="#maker">{text.maker}</a>
+            <a href="#how-it-works">{text.howItWorks}</a>
+          </div>
+          <div className="language-switcher" role="group" aria-label={text.language}>
+            {languages.map(({ code, flag, name }) => (
+              <button key={code} type="button" className="language-button"
+                aria-label={name} title={name} lang={code}
+                aria-pressed={language === code} onClick={() => setLanguage(code)}>
+                <span aria-hidden="true">{flag}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </nav>
 
@@ -27,57 +51,48 @@ function App() {
           <div className="hero-orbit hero-orbit-one" aria-hidden="true">LOL</div>
           <div className="hero-orbit hero-orbit-two" aria-hidden="true">+1</div>
           <div className="hero-copy">
-            <div className="eyebrow"><span></span> MEMES QUE GANHAM O GRUPO</div>
-            <h1 id="hero-title">A SUA IDEIA<br /><em>VIRA MEME</em></h1>
-            <p>Escolha uma imagem, escreva o que estiver pensando e transforme em conteúdo compartilhável em segundos.</p>
+            <div className="eyebrow"><span></span> {text.eyebrow}</div>
+            <h1 id="hero-title">{text.headline}<br /><em>{text.headlineAccent}</em></h1>
+            <p>{text.heroDescription}</p>
             <a className="hero-cta" href="#maker">
-              Começar agora <span aria-hidden="true">↘</span>
+              {text.start} <span aria-hidden="true">↘</span>
             </a>
           </div>
 
           <div className="hero-maker" id="maker">
-            <MemeGenerator />
+            <MemeGenerator text={text} />
           </div>
         </section>
 
-        <section className="ticker" aria-label="Recursos">
+        <section className="ticker" aria-label={text.features}>
           <div className="ticker-track">
-            <span>CARREGUE UMA FOTO</span><b>•</b>
-            <span>ADICIONE TEXTO</span><b>•</b>
-            <span>ESCOLHA O TAMANHO</span><b>•</b>
-            <span>BAIXE E COMPARTILHE</span><b>•</b>
-            <span aria-hidden="true">CARREGUE UMA FOTO</span><b aria-hidden="true">•</b>
-            <span aria-hidden="true">ADICIONE TEXTO</span><b aria-hidden="true">•</b>
+            {[...text.ticker, ...text.ticker.slice(0, 2)].map((item, index) => (
+              <React.Fragment key={index}>
+                <span aria-hidden={index >= 4 ? true : undefined}>{item}</span><b aria-hidden="true">•</b>
+              </React.Fragment>
+            ))}
           </div>
         </section>
 
         <section className="how-it-works" id="how-it-works">
           <div className="section-heading">
-            <span>TRÊS PASSOS. ZERO DIFICULDADES.</span>
-            <h2>Do pensamento ao meme.</h2>
+            <span>{text.stepsEyebrow}</span>
+            <h2>{text.stepsTitle}</h2>
           </div>
           <div className="steps">
-            <article>
-              <span className="step-number">01</span>
-              <h3>Escolha a imagem</h3>
-              <p>Use uma foto local ou cole o endereço de uma imagem.</p>
-            </article>
-            <article>
-              <span className="step-number">02</span>
-              <h3>Escreva a piada</h3>
-              <p>Coloque suas frases no topo e na parte inferior.</p>
-            </article>
-            <article>
-              <span className="step-number">03</span>
-              <h3>Baixe o resultado</h3>
-              <p>Ajuste o tamanho do texto e salve sua criação.</p>
-            </article>
+            {text.steps.map((step, index) => (
+              <article key={index}>
+                <span className="step-number">0{index + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </article>
+            ))}
           </div>
         </section>
       </main>
 
       <hr />
-      <p>Best Meme Generator is an open-source project created to be a fast and easy way to create your own custom memes.</p>
+      <p>{text.footer}</p>
     </div>
   );
 }

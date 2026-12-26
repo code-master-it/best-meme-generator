@@ -1,9 +1,11 @@
 import React, { Component } from 'react';
 import Slider from '@material-ui/core/Slider';
-import { FaDownload, FaUpload, FaFont } from 'react-icons/fa';
+import { FaDownload, FaUpload, FaFont, FaShareAlt } from 'react-icons/fa';
 import { AiOutlinePicture, AiOutlineFontSize } from 'react-icons/ai';
 
 class MemeOptions extends Component {
+  state = { shareMessage: null };
+
   changeImageFromLocalDisk = (e) => {
     if (e.target.files && e.target.files[0]) {
       this.props.changeImage(URL.createObjectURL(e.target.files[0]));
@@ -22,6 +24,37 @@ class MemeOptions extends Component {
       link.click();
       URL.revokeObjectURL(link.href);
     }, 'image/png');
+  }
+
+  shareMeme = async () => {
+    this.setState({ shareMessage: null });
+
+    if (!navigator.share || !navigator.canShare || typeof File === 'undefined') {
+      this.setState({ shareMessage: 'shareUnsupported' });
+      return;
+    }
+
+    try {
+      const canvas = document.querySelector('.meme-canvas');
+      if (!canvas) throw new Error('Canvas unavailable');
+
+      // Keep encoding synchronous so the native share dialog retains the user gesture.
+      const dataUrl = canvas.toDataURL('image/png');
+      const bytes = atob(dataUrl.split(',')[1]);
+      const image = new Uint8Array(bytes.length);
+      for (let i = 0; i < bytes.length; i += 1) image[i] = bytes.charCodeAt(i);
+      const file = new File([image], 'best-meme.png', { type: 'image/png' });
+      const shareData = { files: [file] };
+
+      if (!navigator.canShare(shareData)) {
+        this.setState({ shareMessage: 'shareUnsupported' });
+        return;
+      }
+
+      await navigator.share(shareData);
+    } catch (error) {
+      if (error.name !== 'AbortError') this.setState({ shareMessage: 'shareError' });
+    }
   }
 
   render () {
@@ -83,6 +116,12 @@ class MemeOptions extends Component {
         <button className="download-button" type="button" onClick={this.downloadMeme}>
           <FaDownload /> <span>{text.download}</span>
         </button>
+        <button className="share-button" type="button" onClick={this.shareMeme}>
+          <FaShareAlt /> <span>{text.share}</span>
+        </button>
+        {this.state.shareMessage && (
+          <p className="share-message" role="status">{text[this.state.shareMessage]}</p>
+        )}
       </aside>
     );
   }

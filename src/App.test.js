@@ -24,6 +24,7 @@ test.each(languages)('switches the entire interface to $code', ({ code, name }) 
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(text.headline);
   expect(screen.getAllByRole('link', { name: text.howItWorks })).toHaveLength(2);
   expect(screen.getByRole('button', { name: text.download })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: text.share })).toBeInTheDocument();
   expect(screen.getByLabelText(text.topText)).toHaveAttribute('placeholder', text.topText);
   expect(screen.getByRole('slider', { name: text.bottomSize })).toBeInTheDocument();
   expect(screen.getByText(text.livePreview)).toBeInTheDocument();

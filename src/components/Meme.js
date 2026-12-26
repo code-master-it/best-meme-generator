@@ -68,13 +68,14 @@ class Meme extends Component {
   }
 
   render () {
+    const { text } = this.props;
     return (
       <div className="meme-preview">
         <div className="preview-topbar">
-          <span>PRÉ-VISUALIZAÇÃO</span>
-          <span className="live-pill"><i></i> PRÉVIA EM TEMPO REAL</span>
+          <span>{text.preview}</span>
+          <span className="live-pill"><i></i> {text.livePreview}</span>
         </div>
-        <canvas ref={this.canvas} className="meme-canvas" />
+        <canvas ref={this.canvas} className="meme-canvas" aria-label={text.canvasLabel} />
       </div>
     );
   }

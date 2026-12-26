@@ -3,10 +3,15 @@ import './App.css';
 import MemeGenerator from './components/MemeGenerator';
 import { Helmet } from 'react-helmet';
 import { getSavedLanguage, languages, languageStorageKey, translations } from './translations';
+import { legalContent } from './legalContent';
 
 function App() {
   const [language, setLanguage] = useState(getSavedLanguage);
   const text = translations[language];
+  const path = window.location.pathname.replace(/\/+$/, '');
+  const page = path === '/privacy' ? 'privacy' : path === '/terms' ? 'terms' : null;
+  const legal = page && legalContent[language][page];
+  const homeLink = page ? '/' : '';
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -20,19 +25,19 @@ function App() {
   return (
     <div className="App">
       <Helmet>
-        <title>Best Meme Generator</title>
-        <meta name="description" content={text.description} />
+        <title>{page ? `${text[page]} | Best Meme Generator` : 'Best Meme Generator'}</title>
+        <meta name="description" content={legal ? legal.intro : text.description} />
       </Helmet>
 
       <nav className="top-nav" aria-label={text.navigation}>
-        <a className="brand" href="#top" aria-label={`Best Meme Generator — ${text.home}`}>
+        <a className="brand" href={`${homeLink}#top`} aria-label={`Best Meme Generator — ${text.home}`}>
           <span className="brand-mark">BMG</span>
           <span>BEST MEME GENERATOR</span>
         </a>
         <div className="nav-actions">
           <div className="nav-links">
-            <a href="#maker">{text.maker}</a>
-            <a href="#how-it-works">{text.howItWorks}</a>
+            <a href={`${homeLink}#maker`}>{text.maker}</a>
+            <a href={`${homeLink}#how-it-works`}>{text.howItWorks}</a>
           </div>
           <div className="language-switcher" role="group" aria-label={text.language}>
             {languages.map(({ code, flag, name }) => (
@@ -46,7 +51,23 @@ function App() {
         </div>
       </nav>
 
-      <main id="top">
+      {legal ? (
+        <main className="legal-page" id="top">
+          <div className="legal-header">
+            <span>{text.legalEyebrow}</span>
+            <h1>{text[page]}</h1>
+            <p>{legal.intro}</p>
+          </div>
+          <div className="legal-content">
+            {legal.sections.map((section) => (
+              <section key={section.title}>
+                <h2>{section.title}</h2>
+                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </section>
+            ))}
+          </div>
+        </main>
+      ) : <main id="top">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-orbit hero-orbit-one" aria-hidden="true">LOL</div>
           <div className="hero-orbit hero-orbit-two" aria-hidden="true">+1</div>
@@ -89,10 +110,30 @@ function App() {
             ))}
           </div>
         </section>
-      </main>
+      </main>}
 
-      <hr />
-      <p>{text.footer}</p>
+      <footer className="site-footer">
+        <div className="footer-main">
+          <div className="footer-about">
+            <a className="footer-brand" href={`${homeLink}#top`} aria-label={`Best Meme Generator — ${text.home}`}>
+              <span className="brand-mark">BMG</span>
+              <span>BEST MEME<br />GENERATOR<span className="footer-brand-dot">.</span></span>
+            </a>
+            <p>{text.footerTagline}</p>
+          </div>
+          <div className="footer-column">
+            <h2>{text.footerCreate}</h2>
+            <a href={`${homeLink}#maker`}>{text.maker}</a>
+            <a href={`${homeLink}#how-it-works`}>{text.howItWorks}</a>
+          </div>
+          <div className="footer-column">
+            <h2>{text.footerLegal}</h2>
+            <a href="/privacy" aria-current={page === 'privacy' ? 'page' : undefined}>{text.privacy}</a>
+            <a href="/terms" aria-current={page === 'terms' ? 'page' : undefined}>{text.terms}</a>
+          </div>
+        </div>
+        <div className="footer-bottom">© {new Date().getFullYear()} Best Meme Generator. {text.copyright}</div>
+      </footer>
     </div>
   );
 }

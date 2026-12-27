@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import App from './App';
 import { languages, languageStorageKey, translations } from './translations';
 import { legalContent } from './legalContent';
@@ -14,6 +14,36 @@ test('renders the meme studio headline', () => {
   expect(screen.getByRole('heading', { name: /sua ideia/i })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Português (Brasil)' })).toHaveAttribute('aria-pressed', 'true');
   expect(document.documentElement).toHaveAttribute('lang', 'pt-BR');
+});
+
+test('updates search and social metadata when the language changes', async () => {
+  const initialDescription = document.createElement('meta');
+  initialDescription.setAttribute('data-react-helmet', 'true');
+  initialDescription.setAttribute('name', 'description');
+  initialDescription.setAttribute('content', translations['pt-BR'].description);
+  document.head.appendChild(initialDescription);
+  render(<App />);
+  fireEvent.click(screen.getByRole('button', { name: 'English (United States)' }));
+
+  await waitFor(() => {
+    expect(document.title).toBe(translations['en-US'].seoTitle);
+    expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', translations['en-US'].description);
+    expect(document.querySelectorAll('meta[name="description"]')).toHaveLength(1);
+    expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute('content', translations['en-US'].seoTitle);
+    expect(document.querySelector('meta[property="og:locale"]')).toHaveAttribute('content', 'en_US');
+    expect(document.querySelector('meta[name="twitter:description"]')).toHaveAttribute('content', translations['en-US'].description);
+  });
+});
+
+test.each(['privacy', 'terms'])('uses page-specific metadata for %s', async (page) => {
+  window.history.replaceState({}, '', `/${page}`);
+  render(<App />);
+  const title = `${translations['pt-BR'][page]} | Best Meme Generator`;
+  await waitFor(() => {
+    expect(document.title).toBe(title);
+    expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', legalContent['pt-BR'][page].intro);
+    expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute('content', title);
+  });
 });
 
 test.each(languages)('switches the entire interface to $code', ({ code, name }) => {

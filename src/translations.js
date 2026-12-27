@@ -17,7 +17,8 @@ export function getSavedLanguage() {
 
 export const translations = {
   'pt-BR': {
-    description: 'Crie memes personalizados em segundos.',
+    seoTitle: 'Gerador de Memes Online | Best Meme Generator',
+    description: 'Crie memes personalizados online: envie uma imagem, adicione textos, ajuste a posição e baixe ou compartilhe seu meme.',
     navigation: 'Navegação principal', home: 'início', language: 'Escolher idioma',
     maker: 'Criador', howItWorks: 'Como funciona',
     eyebrow: 'MEMES QUE GANHAM O GRUPO', headline: 'A SUA IDEIA', headlineAccent: 'VIRA MEME',
@@ -45,7 +46,8 @@ export const translations = {
     shareError: 'Não foi possível compartilhar o meme. Tente novamente ou baixe a imagem para enviá-la.',
   },
   'en-US': {
-    description: 'Create custom memes in seconds.',
+    seoTitle: 'Online Meme Generator | Best Meme Generator',
+    description: 'Create custom memes online: upload an image, add and position captions, then download or share your meme.',
     navigation: 'Main navigation', home: 'home', language: 'Choose language',
     maker: 'Creator', howItWorks: 'How it works',
     eyebrow: 'MEMES THAT WIN THE GROUP CHAT', headline: 'YOUR IDEA', headlineAccent: 'BECOMES A MEME',
@@ -73,7 +75,8 @@ export const translations = {
     shareError: 'Could not share the meme. Try again or download the image to send it.',
   },
   'es-ES': {
-    description: 'Crea memes personalizados en segundos.',
+    seoTitle: 'Generador de Memes Online | Best Meme Generator',
+    description: 'Crea memes personalizados online: sube una imagen, añade y coloca textos, y descarga o comparte tu meme.',
     navigation: 'Navegación principal', home: 'inicio', language: 'Elegir idioma',
     maker: 'Creador', howItWorks: 'Cómo funciona',
     eyebrow: 'MEMES QUE TRIUNFAN EN EL GRUPO', headline: 'TU IDEA', headlineAccent: 'SE HACE MEME',

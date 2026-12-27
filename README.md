@@ -80,6 +80,15 @@ The generated files are placed in the `build/` directory and can be deployed as 
 
 The project includes Netlify configuration. It builds with Yarn and publishes the `build/` directory. Privacy and terms routes are also configured for single-page application routing.
 
+## Search visibility
+
+- The initial HTML provides Portuguese search and social metadata; the app updates it for the selected language and legal pages after JavaScript runs. Social crawlers that do not execute JavaScript will see the initial metadata on every route.
+- Languages currently share URLs and depend on browser storage, so they are not independently indexable. To target searches in all three languages, use distinct, crawlable URLs and provide matching server-rendered or prerendered content, canonical URLs and reciprocal `hreflang` links.
+- Once the production domain is confirmed, configure canonical URLs, an absolute-URL sitemap referenced by `robots.txt`, and a consistent redirect to the preferred domain. Add a real social preview image and its absolute URL as well.
+- Consider prerendering the homepage and legal pages so crawlers receive their content and page-specific metadata in the initial HTML. Verify indexed pages and submit the sitemap in Google Search Console; measure real-world performance with PageSpeed Insights and Search Console.
+
+These improvements help discovery and presentation but do not guarantee indexing or search rankings.
+
 ## Copyright
 
 Copyright © 2026 Renata Marques and Alessandro Barros. All rights reserved.

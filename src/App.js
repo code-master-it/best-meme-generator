@@ -12,6 +12,8 @@ function App() {
   const page = path === '/privacy' ? 'privacy' : path === '/terms' ? 'terms' : null;
   const legal = page && legalContent[language][page];
   const homeLink = page ? '/' : '';
+  const seoTitle = page ? `${text[page]} | Best Meme Generator` : text.seoTitle;
+  const seoDescription = legal ? legal.intro : text.description;
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -25,8 +27,16 @@ function App() {
   return (
     <div className="App">
       <Helmet>
-        <title>{page ? `${text[page]} | Best Meme Generator` : 'Best Meme Generator'}</title>
-        <meta name="description" content={legal ? legal.intro : text.description} />
+        <title>{seoTitle}</title>
+        <meta name="description" content={seoDescription} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Best Meme Generator" />
+        <meta property="og:title" content={seoTitle} />
+        <meta property="og:description" content={seoDescription} />
+        <meta property="og:locale" content={language.replace('-', '_')} />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={seoTitle} />
+        <meta name="twitter:description" content={seoDescription} />
       </Helmet>
 
       <nav className="top-nav" aria-label={text.navigation}>
